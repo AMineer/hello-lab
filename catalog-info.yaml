@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: hello-lab
+  description: A service on the Talos lab - hello-lab
+  annotations:
+    github.com/project-slug: AMineer/hello-lab
+    backstage.io/source-location: url:https://github.com/AMineer/hello-lab/tree/main/
+    # Shows pods and deployments on the Kubernetes tab
+    backstage.io/kubernetes-label-selector: 'app.kubernetes.io/name=hello-lab'
+    # Name of the Argo CD Application (same as the service name)
+    argocd/app-name: hello-lab
+  links:
+    - url: https://hello-lab.lab.internal
+      title: Service
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-team
+  system: talos-lab
+  dependsOn: [resource:talos-cluster]
