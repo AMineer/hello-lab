@@ -7,4 +7,4 @@ resources:
 # CI rewrites newTag on every build
 images:
   - name: ghcr.io/amineer/hello-lab
-    newTag: latest
+    newTag: 6b98038
